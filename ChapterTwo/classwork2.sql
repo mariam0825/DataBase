@@ -27,5 +27,13 @@ SELECT CONCAT(SKU_Description ,  ' is located in ' , WarehouseCity)  as 'ItemLoc
 SELECT SKU, SKU_Description, WarehouseID FROM INVENTORY  WHERE WarehouseID IN (SELECT WarehouseID FROM WAREHOUSE WHERE Manager = 'Lucille Smith');
 
 -- 2.46--
-SELECT SKU, SKU_Description, WarehouseID FROM INVENTORY 
+SELECT a.SKU, a.SKU_Description, a.WarehouseID FROM INVENTORY AS a, WAREHOUSE as b WHERE a. WarehouseID = b.WarehouseID AND b.Manager = 'Lucille Smith';
+
+-- 2.47--
+SELECT a.SKU, a.SKU_Description, a.WarehouseID FROM INVENTORY AS a INNER JOIN WAREHOUSE as b WHERE a. WarehouseID = b.WarehouseID AND b.Manager = 'Lucille Smith';
+
+-- 2.48--
+SELECT a.WarehouseID , AVG(QuanityOnHand) AS AverageQuantityOnHand
+FROM INVENTORY
+WHERE WarehouseID IN(SELECT WarehouseID FROM WAREHOUSE WHERE Manager ='Lucille Smith' )
 
